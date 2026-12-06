@@ -1,0 +1,29 @@
+{
+  "ettermek": [
+    {
+      "nev": "Burger King",
+      "atlagosSzamla": 5000,
+      "konyhaTipus": "amerikai",
+      "nyitva": true,
+      "hazhozSzallitas": true,
+      "id": "POestHG1vWk"
+    },
+    {
+      "nev": "Sarki kinai",
+      "atlagosSzamla": 3000,
+      "konyhaTipus": "kinai",
+      "nyitva": true,
+      "hazhozSzallitas": false,
+      "id": "_-3bTBPsQwI"
+    },
+    {
+      "nev": "Egyél thai-ul",
+      "atlagosSzamla": 4000,
+      "konyhaTipus": "thai",
+      "nyitva": false,
+      "hazhozSzallitas": false,
+      "id": "tWQX3Qi260U"
+    }
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
+}

@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="hu" data-bs-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Éttermek nyilvántartása</title>
+  </head>
+  <body>
+    <div class="container">
+      <div class="row my-5">
+        <div class="col-sm-12">
+          <h1>Éttermek nyilvántartása</h1>
+        </div>
+      </div>
+
+      <!--
+Éttermek nyilvántartása
+Étterem neve
+Átlagos számla (Ft)
+Nyitva (bool)
+Konyha típusa
+Házhoz szállítás (bool)
+ -->
+
+      <div class="row mb-5">
+        <form class="container-fluid" id="etteremForm">
+          <div class="row">
+            <div class="col-sm-6">
+              <input
+                type="text"
+                placeholder="Étterem neve"
+                class="form-control"
+                id="inputNev"
+                required
+              />
+            </div>
+
+            <div class="col-sm-6">
+              <input
+                type="number"
+                placeholder="Átlagos számla (Ft)"
+                class="form-control"
+                id="inputAtlag"
+                required
+              />
+            </div>
+          </div>
+
+          <div class="row mt-2">
+            <div class="col-sm-6 d-flex align-items-center">
+              <input
+                type="text"
+                placeholder="Konyha típusa"
+                class="form-control"
+                id="inputKonyha"
+                required
+              />
+            </div>
+
+            <div class="col-sm-3">
+              <div class="container-fluid">
+                <div class="row">
+                  <div class="form-check">
+                    <input
+                      type="checkbox"
+                      class="form-check-input"
+                      id="checkNyitva"
+                    />
+                    <label class="form-check-label" for="checkNyitva"
+                      >Nyitva</label
+                    >
+                  </div>
+                </div>
+                <div class="row">
+                  <div class="form-check">
+                    <input
+                      type="checkbox"
+                      class="form-check-input"
+                      id="checkSzallitas"
+                    />
+                    <label class="form-check-label" for="checkSzallitas"
+                      >Házhoz szállítás</label
+                    >
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-sm-3 d-flex align-items-center">
+              <button type="submit" class="btn btn-primary w-100">
+                Küldés
+              </button>
+            </div>
+          </div>
+        </form>
+      </div>
+
+      <div class="row">
+        <div class="col-sm-12">
+          <table class="table table-striped">
+            <thead>
+              <th>Étterem neve</th>
+              <th>Átlagos számla</th>
+              <th>Konyha típusa</th>
+              <th>Nyitva</th>
+              <th>Házhoz szállítás</th>
+              <th>-</th>
+            </thead>
+            <tbody id="tableEttermek"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="col-sm-12">
+          <h3>Statisztika</h3>
+        </div>
+      </div>
+
+      <div class="row border-top border-bottom border-start">
+        <div class="col-sm-3 border-end pt-3">
+          <h5>Rekordok száma</h5>
+          <p id="pRekordok">0</p>
+        </div>
+        <div class="col-sm-3 border-end pt-3">
+          <h5>Összeg</h5>
+          <p id="pOsszeg">0</p>
+        </div>
+        <div class="col-sm-3 border-end pt-3">
+          <h5>Átlag</h5>
+          <p id="pAtlag">0</p>
+        </div>
+        <div class="col-sm-3 border-end pt-3">
+          <h5>Nyitottak száma</h5>
+          <p id="pNyitottak">0</p>
+        </div>
+      </div>
+    </div>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
