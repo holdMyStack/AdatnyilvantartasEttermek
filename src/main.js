@@ -35,6 +35,13 @@ function kiiras() {
     const tdHazhoz = document.createElement("td");
     const tdMuvelet = document.createElement("td");
 
+    tdNev.className = "align-middle";
+    tdSzamla.className = "align-middle";
+    tdKonyha.className = "align-middle";
+    tdNyitva.className = "align-middle";
+    tdHazhoz.className = "align-middle";
+    tdMuvelet.className = "align-middle";
+
     tdNev.textContent = etterem.nev;
     tdSzamla.textContent = currencyFormat.format(etterem.atlagosSzamla);
     tdKonyha.textContent = etterem.konyhaTipus;
