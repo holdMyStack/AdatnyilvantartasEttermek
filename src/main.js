@@ -21,6 +21,37 @@ async function loadData() {
   ettermek = await res.json();
 }
 
+async function nyitvaGombClick(etterem) {
+  await fetch("http://localhost:3000/ettermek/" + etterem.id, {
+    method: "PATCH",
+    headers: {
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify({
+      nyitva: !etterem.nyitva
+    })
+  });
+
+  await loadData();
+  kiiras();
+}
+
+async function hazhozGombClick(etterem) {
+  await fetch("http://localhost:3000/ettermek/" + etterem.id, {
+    method: "PATCH",
+    headers: {
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify({
+      hazhozSzallitas: !etterem.hazhozSzallitas
+    })
+  });
+
+  await loadData();
+  kiiras();
+}
+
+
 function kiiras() {
   const tBody = document.getElementById("tableEttermek");
   tBody.replaceChildren();
@@ -45,8 +76,39 @@ function kiiras() {
     tdNev.textContent = etterem.nev;
     tdSzamla.textContent = currencyFormat.format(etterem.atlagosSzamla);
     tdKonyha.textContent = etterem.konyhaTipus;
-    tdNyitva.textContent = etterem.nyitva ? "igen" : "nem";
-    tdHazhoz.textContent = etterem.hazhozSzallitas ? "igen" : "nem";
+
+    const nyitvaDiv = document.createElement("div");
+    const hazhozDiv = document.createElement("div");
+
+    nyitvaDiv.className = "d-flex gap-2 flex-column flex-md-row align-items-center justify-content-between";
+    hazhozDiv.className = "d-flex gap-2 flex-column flex-md-row align-items-center justify-content-between";
+
+    const nyitvaSzoveg =  etterem.nyitva ? "igen" : "nem";
+    const hazhozSzoveg = etterem.hazhozSzallitas ? "igen" : "nem";
+
+    nyitvaDiv.appendChild(document.createTextNode(nyitvaSzoveg));
+    hazhozDiv.appendChild(document.createTextNode(hazhozSzoveg));
+
+    const nyitvaGomb = document.createElement("button");
+    const hazhozGomb = document.createElement("button");
+
+    nyitvaGomb.className = "btn btn-outline-secondary p-0";
+    hazhozGomb.className = "btn btn-outline-secondary p-0";
+
+    nyitvaGomb.style.height = nyitvaGomb.style.width = "36px";
+    hazhozGomb.style.height = hazhozGomb.style.width = "36px";
+
+    nyitvaGomb.textContent = "🔄️";
+    hazhozGomb.textContent = "🔄️";
+
+    nyitvaGomb.addEventListener("click", () => nyitvaGombClick(etterem));
+    hazhozGomb.addEventListener("click", () => hazhozGombClick(etterem));
+
+    nyitvaDiv.appendChild(nyitvaGomb);
+    hazhozDiv.appendChild(hazhozGomb);
+
+    tdNyitva.appendChild(nyitvaDiv);
+    tdHazhoz.appendChild(hazhozDiv);
 
     const btnDelete = document.createElement("button");
     btnDelete.textContent = "Törlés";
