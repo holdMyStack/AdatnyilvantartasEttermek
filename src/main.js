@@ -51,6 +51,21 @@ async function hazhozGombClick(etterem) {
   kiiras();
 }
 
+async function szamlaErtekValtozt(etterem, delta) {
+  await fetch("http://localhost:3000/ettermek/" + etterem.id, {
+    method: "PATCH",
+    headers: {
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify({
+      atlagosSzamla: etterem.atlagosSzamla + delta
+    })
+  });
+
+  await loadData();
+  kiiras();
+}
+
 
 function kiiras() {
   const tBody = document.getElementById("tableEttermek");
@@ -74,39 +89,62 @@ function kiiras() {
     tdMuvelet.className = "align-middle";
 
     tdNev.textContent = etterem.nev;
-    tdSzamla.textContent = currencyFormat.format(etterem.atlagosSzamla);
     tdKonyha.textContent = etterem.konyhaTipus;
 
+    const szamlaDiv = document.createElement("div");
+    const gombokDiv = document.createElement("div");
     const nyitvaDiv = document.createElement("div");
     const hazhozDiv = document.createElement("div");
 
+    szamlaDiv.className = "d-flex gap-2 flex-column flex-md-row align-items-center justify-content-between";
+    gombokDiv.className = "d-flex gap-1";
     nyitvaDiv.className = "d-flex gap-2 flex-column flex-md-row align-items-center justify-content-between";
     hazhozDiv.className = "d-flex gap-2 flex-column flex-md-row align-items-center justify-content-between";
 
-    const nyitvaSzoveg =  etterem.nyitva ? "igen" : "nem";
+    const szamlaSzoveg = currencyFormat.format(etterem.atlagosSzamla);
+    const nyitvaSzoveg = etterem.nyitva ? "igen" : "nem";
     const hazhozSzoveg = etterem.hazhozSzallitas ? "igen" : "nem";
 
+    szamlaDiv.appendChild(document.createTextNode(szamlaSzoveg));
     nyitvaDiv.appendChild(document.createTextNode(nyitvaSzoveg));
     hazhozDiv.appendChild(document.createTextNode(hazhozSzoveg));
 
+    const novelGomb = document.createElement("button");
+    const csokkGomb = document.createElement("button");
     const nyitvaGomb = document.createElement("button");
     const hazhozGomb = document.createElement("button");
 
+    novelGomb.className = "btn btn-outline-success p-0";
+    csokkGomb.className = "btn btn-outline-danger p-0";
     nyitvaGomb.className = "btn btn-outline-secondary p-0";
     hazhozGomb.className = "btn btn-outline-secondary p-0";
 
-    nyitvaGomb.style.height = nyitvaGomb.style.width = "36px";
-    hazhozGomb.style.height = hazhozGomb.style.width = "36px";
+    novelGomb.style.height = novelGomb.style.width
+                           = csokkGomb.style.height
+                           = csokkGomb.style.width
+                           = hazhozGomb.style.height
+                           = hazhozGomb.style.width
+                           = nyitvaGomb.style.height
+                           = nyitvaGomb.style.width
+                           = "36px";
 
+    novelGomb.textContent = "🔼";
+    csokkGomb.textContent = "🔽";
     nyitvaGomb.textContent = "🔄️";
     hazhozGomb.textContent = "🔄️";
 
+    novelGomb.addEventListener("click", () => szamlaErtekValtozt(etterem, 1));
+    csokkGomb.addEventListener("click", () => szamlaErtekValtozt(etterem, -1));
     nyitvaGomb.addEventListener("click", () => nyitvaGombClick(etterem));
     hazhozGomb.addEventListener("click", () => hazhozGombClick(etterem));
 
+    gombokDiv.appendChild(csokkGomb);
+    gombokDiv.appendChild(novelGomb);
+    szamlaDiv.appendChild(gombokDiv);
     nyitvaDiv.appendChild(nyitvaGomb);
     hazhozDiv.appendChild(hazhozGomb);
 
+    tdSzamla.appendChild(szamlaDiv);
     tdNyitva.appendChild(nyitvaDiv);
     tdHazhoz.appendChild(hazhozDiv);
 
